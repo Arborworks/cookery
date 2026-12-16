@@ -156,7 +156,7 @@ expect 'got reply: .*Effect: speed 1 for 30 s' bot-ArborBot.log "info names the 
 bot ArborBot 9 "cookery info nothing"
 expect 'got reply: .*No food called nothing' bot-ArborBot.log "an unknown food is refused"
 bot ArborBot 9 "cookery give ArborBot test_stew"
-expect 'got reply: .*Unknown|Incorrect|denied' bot-ArborBot.log "a non-operator cannot give"
+expect 'got reply: .*command\.unknown\.(argument|command)' bot-ArborBot.log "a non-operator cannot give"
 c "save-all flush"
 sleep 3
 stop_server
