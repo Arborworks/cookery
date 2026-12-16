@@ -37,6 +37,7 @@ test_stew = name=Test Stew; pattern=W/B; W=wheat; B=bowl; nutrition=6; saturatio
 broken line without an equals sign
 test_wide = name=Wide; pattern=XXXX; X=stick
 test_dup = name=Dup; pattern=B/W; W=wheat; B=bowl; afterEatItem=bowl; count=3
+test_typo = name=Typo; pattern=Q; Q=whaet
 RECIPES
 export ARBOR_AGENT="$ARBOR_REPO/build/jars/arbor-agent.jar"
 BOT="$ARBOR_REPO/scripts/join_bot.py"
@@ -81,9 +82,11 @@ wait_for 'Done (' 240
 expect 'recipes.properties line 3: expected .* no .=. .line skipped.' console.log "a line without '=' is skipped and logged with its number"
 expect 'recipes.properties line 4: the pattern needs|recipes.properties line 4: pattern rows must be .* \(line skipped\)' console.log "a too wide pattern is skipped and logged"
 expect 'recipes.properties line 5: test_dup: one craft makes 3 and eating them returns 3 x minecraft:bowl, but the craft uses 1' console.log "the duplicating food is warned about"
-expect 'loaded: /cookery, 2 foods, 2 bad lines skipped' console.log "the good lines load, the bad ones do not stop the server"
-expect 'recipes of cookery: 2 in data pack arbor/cookery' console.log "both recipes are in the mod's data pack"
-if grep -E "Couldn't (parse|load).*cookery|Parsing error.*cookery" console.log; then echo "a recipe failed to load" >&2; exit 1; fi
+expect 'loaded: /cookery, 3 foods, 2 bad lines skipped' console.log "the good lines load, the bad ones do not stop the server"
+expect 'recipes of cookery: 3 in data pack arbor/cookery' console.log "the recipes are in the mod's data pack"
+# an ingredient that does not exist: the game refuses that one recipe by name; the stew below must still craft
+expect "(Couldn't (parse|load)|Parsing error).*cookery:test_typo" console.log "the game names the recipe with the mistyped item"
+if grep -E "Couldn't (parse|load).*cookery|Parsing error.*cookery" console.log | grep -v 'cookery:test_typo'; then echo "a recipe failed to load" >&2; exit 1; fi
 
 python3 -I "$BOT" "$PORT" ArborBot "$(bot_stay 300)" --events > bot-events.log 2>&1 &
 BOTPID=$!
@@ -145,7 +148,7 @@ sleep 3
 
 bot ArborBot 9 "cookery list"
 expect 'got reply: .*test_stew: Test Stew \(6 hunger\)' bot-ArborBot.log "list names the food"
-expect 'got reply: .*2 foods' bot-ArborBot.log "list counts the foods"
+expect 'got reply: .*3 foods' bot-ArborBot.log "list counts the foods"
 bot ArborBot 9 "cookery info test_stew"
 expect 'got reply: .*\[W\]' bot-ArborBot.log "info draws the grid"
 expect 'got reply: .*Leaves behind: bowl' bot-ArborBot.log "info names the remainder"

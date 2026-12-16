@@ -33,7 +33,8 @@ beet_salad = name=Beet Salad; pattern=BBB/GGG/.W.; B=beetroot; G=short_grass; W=
 | `textureBase64` | A player head texture (the `value` of a skin profile): the food then looks like that head. |
 | `standIn` | The real item, default `paper` (never placeable). |
 
-Ingredients are vanilla items and tags only (the game matches ingredients by item). Without `textureBase64` the food looks like its stand-in.
+Ingredients are vanilla items and tags only (the game matches ingredients by item). The mod cannot check that an item id exists:
+the game logs a recipe with a mistyped one and leaves it out. Without `textureBase64` the food looks like its stand-in.
 
 ## Commands
 
