@@ -83,10 +83,10 @@ expect 'recipes.properties line 3: expected .* no .=. .line skipped.' console.lo
 expect 'recipes.properties line 4: the pattern needs|recipes.properties line 4: pattern rows must be .* \(line skipped\)' console.log "a too wide pattern is skipped and logged"
 expect 'recipes.properties line 5: test_dup: one craft makes 3 and eating them returns 3 x minecraft:bowl, but the craft uses 1' console.log "the duplicating food is warned about"
 expect 'loaded: /cookery, 3 foods, 2 bad lines skipped' console.log "the good lines load, the bad ones do not stop the server"
-expect 'recipes of cookery: 3 in data pack arbor/cookery' console.log "the recipes are in the mod's data pack"
-# an ingredient that does not exist: the game refuses that one recipe by name; the stew below must still craft
-expect "(Couldn't (parse|load)|Parsing error).*cookery:test_typo" console.log "the game names the recipe with the mistyped item"
-if grep -E "Couldn't (parse|load).*cookery|Parsing error.*cookery" console.log | grep -v 'cookery:test_typo'; then echo "a recipe failed to load" >&2; exit 1; fi
+expect 'recipes of cookery: 2 in data pack arbor/cookery' console.log "the recipes are in the mod's data pack"
+# an ingredient that does not exist: Arbor leaves that one recipe out and says so; the game loads every other recipe and the stew below still crafts
+expect "recipe cookery:test_typo of mod cookery left out: ingredient minecraft:whaet is not a game item" console.log "Arbor names the recipe with the mistyped item and leaves it out"
+if grep -E "Couldn't (parse|load).*cookery|Parsing error.*cookery" console.log; then echo "the game failed to load a recipe" >&2; exit 1; fi
 
 python3 -I "$BOT" "$PORT" ArborBot "$(bot_stay 300)" --events > bot-events.log 2>&1 &
 BOTPID=$!
