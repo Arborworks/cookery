@@ -34,7 +34,7 @@ beet_salad = name=Beet Salad; pattern=BBB/GGG/.W.; B=beetroot; G=short_grass; W=
 | `standIn` | The real item, default `paper` (never placeable). |
 
 Ingredients are vanilla items and tags only (the game matches ingredients by item). The mod cannot check that an item id exists:
-the game logs a recipe with a mistyped one and leaves it out. Without `textureBase64` the food looks like its stand-in.
+a mistyped ingredient is an error. Arbor releases after 0.8.0 log such a recipe and leave it out; on Arbor 0.8.0 the server does not start at all, so check every id before saving the file. Without `textureBase64` the food looks like its stand-in.
 
 ## Commands
 
