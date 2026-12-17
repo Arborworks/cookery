@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 (2026-12-17)
 
 - First port of the Medieval-Cookery plugin by Dan's Plugins, written from its documentation: foods with a shaped crafting recipe,
   defined by the server owner in `config/cookery/recipes.properties` (the five foods of the plugin are written on first start).
